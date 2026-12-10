@@ -11,7 +11,7 @@
   #status{position:absolute;inset:auto 12px 7%;text-align:center;color:#dce6ff;font:13px/1.5 system-ui;pointer-events:none}
 </style>
 <script type="importmap">
-{"imports":{"three":"https://unpkg.com/three@0.170.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.170.0/examples/jsm/"}}
+{"imports":{"three":"./vendor/three.module.js"}}
 </script>
 </head>
 <body>
@@ -20,13 +20,13 @@
 const status = document.querySelector('#status');
 try {
   const [THREE,{OrbitControls},{EffectComposer},{RenderPass},{UnrealBloomPass},{OutputPass}] = await Promise.all([
-    import('three'), import('three/addons/controls/OrbitControls.js'),
-    import('three/addons/postprocessing/EffectComposer.js'), import('three/addons/postprocessing/RenderPass.js'),
-    import('three/addons/postprocessing/UnrealBloomPass.js'), import('three/addons/postprocessing/OutputPass.js')
+    import('./vendor/three.module.js'), import('./vendor/addons/controls/OrbitControls.js'),
+    import('./vendor/addons/postprocessing/EffectComposer.js'), import('./vendor/addons/postprocessing/RenderPass.js'),
+    import('./vendor/addons/postprocessing/UnrealBloomPass.js'), import('./vendor/addons/postprocessing/OutputPass.js')
   ]);
   start(THREE, OrbitControls, EffectComposer, RenderPass, UnrealBloomPass, OutputPass);
 } catch (error) {
-  status.textContent = '未能加载 3D 场景。请检查网络能否访问 unpkg.com，并使用支持 WebGL 2 的浏览器。';
+  status.textContent = '未能加载 3D 场景。请使用支持 WebGL 2 的浏览器，并确认 vendor 目录与 index.html 一起上传。';
   console.error(error);
 }
 
